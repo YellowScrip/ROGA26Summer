@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROGA 2026 Summer Academic Programmes｜暑期学术拓展课程</title>
+  <style>
+    :root{
+      --navy:#05122b; --navy2:#0b1f46; --navy3:#12376e;
+      --gold:#d9a441; --gold2:#ffd36a; --gold3:#8b5d1b;
+      --white:#fff; --muted:#d8e1f0; --soft:#9fb2d4;
+      --glass:rgba(255,255,255,.08); --glass2:rgba(255,255,255,.13);
+      --shadow:0 24px 80px rgba(0,0,0,.35);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,"Segoe UI",Arial,"Microsoft YaHei",sans-serif;
+      color:var(--white); overflow-x:hidden;
+      background:
+        radial-gradient(circle at 8% 8%,rgba(255,211,106,.18),transparent 28%),
+        radial-gradient(circle at 90% 18%,rgba(37,95,180,.28),transparent 32%),
+        radial-gradient(circle at 50% 95%,rgba(255,211,106,.12),transparent 24%),
+        linear-gradient(135deg,#020714 0%,#071c3b 45%,#02040b 100%);
+    }
+    body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px}
+    .orb{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,106,.24),transparent 68%);filter:blur(12px);pointer-events:none;z-index:-1;animation:float 12s ease-in-out infinite}.orb.a{left:-95px;top:10%}.orb.b{right:-120px;bottom:12%;animation-delay:4s}@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-35px) scale(1.08)}}
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(3,11,26,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,211,106,.26)}
+    .topbar-inner{width:min(1180px,calc(100% - 36px));margin:auto;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}.brand img{height:54px;max-width:180px;object-fit:contain}.brand-fallback{display:flex;align-items:center;gap:1px;letter-spacing:-3px}.brand-fallback span{font-family:Impact,"Arial Black",sans-serif;font-size:48px;line-height:1;text-shadow:0 0 18px rgba(255,211,106,.32)}.brand-fallback .r{color:#ffb000}.brand-fallback .g{color:#57c13f}.brand-fallback .a{color:#fff}.brand-fallback .o{width:43px;height:43px;border-radius:50%;border:9px solid #ff6a00;display:inline-block;transform:translateY(3px)}
+    .brand-sub{border-left:1px solid rgba(255,211,106,.6);padding-left:14px;display:flex;flex-direction:column}.brand-sub strong{font-size:18px;letter-spacing:2px;color:var(--gold2)}.brand-sub small{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+    .nav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.nav-link{color:var(--muted);text-decoration:none;font-size:14px;transition:.25s}.nav-link:hover{color:var(--gold2)}
+    .lang-switch{display:flex;padding:4px;border:1px solid rgba(255,211,106,.28);border-radius:999px;background:rgba(255,255,255,.09)}.lang-switch button{border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:800}.lang-switch button.active{color:#06142e;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+    .section,.hero{width:min(1180px,calc(100% - 36px));margin:0 auto}.hero{padding:70px 0 40px;display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,211,106,.36);background:rgba(255,255,255,.07);color:var(--gold2);font-weight:900;letter-spacing:.8px;margin-bottom:18px}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 18px var(--gold2)}
+    h1{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;font-size:clamp(38px,6vw,78px);line-height:1.05;letter-spacing:-1px;margin-bottom:18px}.gold-text{background:linear-gradient(135deg,#fff4bd 0%,#ffd36a 32%,#b77b25 65%,#fff0b0 100%);-webkit-background-clip:text;color:transparent;text-shadow:0 12px 42px rgba(0,0,0,.25)}
+    .hero p{color:#d9e3f5;font-size:clamp(16px,2vw,20px);line-height:1.8;max-width:760px;margin-bottom:26px}.buttons{display:flex;gap:14px;flex-wrap:wrap}.btn{border:0;cursor:pointer;text-decoration:none;border-radius:999px;padding:13px 21px;font-weight:900;transition:.28s;display:inline-flex;align-items:center;gap:8px}.btn-primary{color:#071833;background:linear-gradient(135deg,#fff0b0,#d9a441);box-shadow:0 16px 38px rgba(217,164,65,.28)}.btn-primary:hover,.btn-ghost:hover{transform:translateY(-3px)}.btn-ghost{color:var(--gold2);border:1px solid rgba(255,211,106,.4);background:rgba(255,255,255,.06)}
+    .hero-poster{border-radius:30px;padding:14px;background:linear-gradient(135deg,rgba(255,211,106,.18),transparent),rgba(255,255,255,.07);border:1px solid rgba(255,211,106,.32);box-shadow:var(--shadow);overflow:hidden}.hero-poster img{display:block;width:100%;border-radius:22px;border:1px solid rgba(255,211,106,.35);cursor:pointer}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.stat{padding:20px;border-radius:22px;background:rgba(5,18,43,.68);border:1px solid rgba(255,255,255,.1)}.stat strong{display:block;font-family:Georgia,serif;font-size:34px;color:var(--gold2);margin-bottom:5px}.stat span{color:var(--muted);font-size:14px}
+    .section{padding:46px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}.section-title h2{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;font-size:clamp(28px,4vw,46px)}.section-title p{color:var(--muted);max-width:590px;line-height:1.7}.track-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.track{padding:22px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,211,106,.24);box-shadow:0 16px 48px rgba(0,0,0,.18)}.track .icon{font-size:32px;margin-bottom:10px}.track h3{color:var(--gold2);font-size:19px;margin-bottom:8px}.track p{color:var(--muted);line-height:1.6;font-size:14px}
+    .poster-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.poster-card{border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,211,106,.28);padding:18px;box-shadow:0 18px 60px rgba(0,0,0,.25)}.poster-card img{width:100%;display:block;border-radius:20px;border:1px solid rgba(255,211,106,.34);cursor:pointer}.poster-card h3{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;color:var(--gold2);font-size:24px;margin-top:14px}
+    .course-grid{display:grid;gap:28px}.course-card{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:28px;padding:24px;border-radius:30px;background:linear-gradient(135deg,rgba(255,211,106,.12),transparent 34%),rgba(255,255,255,.07);border:1px solid rgba(255,211,106,.27);box-shadow:0 20px 70px rgba(0,0,0,.26);overflow:hidden;opacity:0;transform:translateY(28px);transition:.7s ease}.course-card.show{opacity:1;transform:translateY(0)}.course-card:after{content:"";position:absolute;width:240px;height:240px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,211,106,.22),transparent 70%)}
+    .poster-wrap{position:relative;z-index:2;border-radius:24px;overflow:hidden;border:1px solid rgba(255,211,106,.34);background:rgba(255,255,255,.06);box-shadow:0 20px 50px rgba(0,0,0,.34);cursor:pointer}.poster-wrap img{width:100%;display:block;transition:.45s}.poster-wrap:hover img{transform:scale(1.035)}.poster-badge{position:absolute;left:16px;top:16px;z-index:4;padding:8px 12px;border-radius:999px;background:rgba(5,18,43,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,211,106,.4);color:var(--gold2);font-size:13px;font-weight:900}
+    .card-content{position:relative;z-index:2;padding:8px 4px}.card-content h3{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;font-size:clamp(28px,3.2vw,44px);line-height:1.12;margin-bottom:12px}.subtitle{color:var(--gold2);font-weight:900;font-size:18px;margin-bottom:18px}.info-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}.info-item{padding:14px 15px;border-radius:16px;background:rgba(5,18,43,.55);border:1px solid rgba(255,255,255,.1)}.info-item small{display:block;color:var(--soft);margin-bottom:4px;font-size:12px}.info-item strong{color:white;font-size:15px}.copy-box{padding:18px;border-radius:20px;background:rgba(255,255,255,.065);border:1px solid rgba(255,211,106,.2);color:#e8eef8;line-height:1.78;margin-bottom:16px}.copy-box h4{color:var(--gold2);margin-bottom:8px;font-size:20px}.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}.pill{padding:9px 12px;border-radius:999px;background:rgba(255,211,106,.12);border:1px solid rgba(255,211,106,.3);color:#ffe6a1;font-size:13px;font-weight:800}
+    .timetable{display:grid;grid-template-columns:1fr 1fr;gap:20px}.week-grid{display:grid;gap:14px}.week{padding:20px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,211,106,.23)}.week h3{color:var(--gold2);margin-bottom:10px}.week ul{padding-left:18px;color:var(--muted);line-height:1.75}.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.why-card{padding:26px;border-radius:28px;background:rgba(255,255,255,.07);border:1px solid rgba(255,211,106,.24);line-height:1.75;color:var(--muted)}.why-card h3{color:var(--gold2);font-size:24px;margin-bottom:10px}
+    .contact-section{margin-top:16px;border-radius:34px;padding:36px;background:radial-gradient(circle at 10% 10%,rgba(255,211,106,.18),transparent 35%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(255,211,106,.3);text-align:center;box-shadow:var(--shadow)}.contact-section h2{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;font-size:clamp(30px,4vw,50px);margin-bottom:10px}.contact-section p{color:var(--muted);line-height:1.7;max-width:780px;margin:0 auto 24px}.contact-line{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}.contact-line a,.contact-line span{color:var(--gold2);text-decoration:none;font-weight:900;background:rgba(5,18,43,.55);border:1px solid rgba(255,211,106,.25);border-radius:999px;padding:11px 16px}.qr-row{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}.qr-card{width:190px;padding:16px;border-radius:22px;background:rgba(5,18,43,.72);border:1px solid rgba(255,211,106,.35)}.qr-placeholder{width:128px;height:128px;margin:0 auto 12px;border-radius:16px;background:#fff;border:2px solid var(--gold);box-shadow:inset 0 0 0 6px rgba(217,164,65,.08);padding:6px;overflow:hidden;display:flex;align-items:center;justify-content:center}.qr-placeholder img{width:100%;height:100%;object-fit:contain;border-radius:10px}.qr-card strong{display:block;color:var(--gold2);margin-bottom:4px}.footer{width:min(1180px,calc(100% - 36px));margin:auto;padding:34px 0 46px;color:#95a7c8;text-align:center;font-size:14px}
+    .en{display:none}.zh{display:block}body.lang-en .zh{display:none!important}body.lang-en .en{display:block!important}body.lang-en .en.inline{display:inline!important}body.lang-en .en.flex{display:flex!important}body.lang-zh .zh.inline{display:inline!important}body.lang-zh .zh.flex{display:flex!important}body.lang-zh .en{display:none!important}.lang-poster-en{display:none!important}body.lang-en .lang-poster-zh{display:none!important}body.lang-en .lang-poster-en{display:block!important}
+    .modal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.84);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:22px}.modal.open{display:flex}.modal img{max-width:min(92vw,760px);max-height:88vh;border-radius:18px;border:1px solid rgba(255,211,106,.45);box-shadow:0 30px 100px rgba(0,0,0,.65)}.modal-close{position:fixed;right:24px;top:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,211,106,.4);background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
+    @media(max-width:980px){.topbar-inner{flex-direction:column;align-items:flex-start}.nav-actions{width:100%;justify-content:space-between}.hero,.course-card,.timetable,.why-grid{grid-template-columns:1fr}.stat-grid,.track-grid{grid-template-columns:repeat(2,1fr)}.section-title{flex-direction:column;align-items:flex-start}.poster-gallery{grid-template-columns:1fr}}
+    @media(max-width:620px){.brand-sub small{display:none}.brand-sub{padding-left:10px}.brand-fallback span{font-size:38px}.brand-fallback .o{width:34px;height:34px;border-width:7px}.stat-grid,.track-grid,.info-list{grid-template-columns:1fr}.course-card{padding:16px;border-radius:24px}.contact-section{padding:24px 16px}.hero{padding-top:44px}}
+  </style>
+</head>
+<body class="lang-zh">
+  <div class="orb a"></div><div class="orb b"></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="ROGA">
+        <img src="roga-logo.png" alt="ROGA Logo" onerror="this.style.display='none'">
+        <div class="brand-fallback" aria-hidden="true"><span class="r">R</span><span class="o"></span><span class="g">G</span><span class="a">A</span></div>
+        <div class="brand-sub"><strong>SUMMER 2026</strong><small>Writing · Logic · Classics</small></div>
+      </a>
+      <nav class="nav-actions">
+        <a href="#courses" class="nav-link zh inline">课程列表</a><a href="#timetable" class="nav-link zh inline">课程时间表</a><a href="#contact" class="nav-link zh inline">报名咨询</a>
+        <a href="#courses" class="nav-link en inline">Courses</a><a href="#timetable" class="nav-link en inline">Timetable</a><a href="#contact" class="nav-link en inline">Contact</a>
+        <div class="lang-switch"><button id="btnZh" class="active" onclick="setLang('zh')">中文</button><button id="btnEn" onclick="setLang('en')">EN</button></div>
+      </nav>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div>
+      <div class="eyebrow zh">ROGA 2026 暑期学术拓展课程</div><div class="eyebrow en">ROGA 2026 Summer Academic Programmes</div>
+      <h1><span class="zh">写作表达｜逻辑思维<br><span class="gold-text">古典语言｜新闻素养</span></span><span class="en">Writing, Logic,<br><span class="gold-text">Classics and Communication</span></span></h1>
+      <p class="zh">这个暑假，让孩子在写作、表达、逻辑与古典语言中建立真正的学术竞争力。课程由专业导师带领，通过小班教学、实时反馈、结构化练习和成果导向任务，帮助学生完成清晰可见的能力提升。</p>
+      <p class="en">This summer, help your child build stronger academic confidence through writing, communication, logic and classical learning. Through small-group teaching, structured practice, personalised feedback and outcome-based learning, students are guided to make visible progress.</p>
+      <div class="buttons"><a href="#courses" class="btn btn-primary zh inline">查看课程</a><a href="#contact" class="btn btn-ghost zh inline">咨询报名</a><a href="#courses" class="btn btn-primary en inline">View Courses</a><a href="#contact" class="btn btn-ghost en inline">Enquire Now</a></div>
+      <div class="stat-grid">
+        <div class="stat"><strong>9</strong><span class="zh">核心课程</span><span class="en">Core Courses</span></div>
+        <div class="stat"><strong>22</strong><span class="zh">双语海报</span><span class="en">Bilingual Posters</span></div>
+        <div class="stat"><strong>G3–9+</strong><span class="zh">覆盖年级</span><span class="en">Grade Range</span></div>
+        <div class="stat"><strong>ROGA</strong><span class="zh">暑期学术体系</span><span class="en">Academic Pathway</span></div>
+      </div>
+    </div>
+    <div class="hero-poster" onclick="openImageByLang('1.png','2.png')"><img class="lang-poster-zh" src="1.png" alt="ROGA 2026 暑期学术拓展课程总海报"><img class="lang-poster-en" src="2.png" alt="ROGA 2026 Summer Academic Programmes Poster"></div>
+  </section>
+
+  <section class="section" id="tracks">
+    <div class="section-title"><div><h2 class="zh gold-text">四大课程方向</h2><h2 class="en gold-text">Four Programme Tracks</h2></div><p class="zh">围绕写作、新闻表达、逻辑思维、古典语言与词源建立长期学术能力。</p><p class="en">Build long-term academic strength through writing, journalism, logic, classical language and vocabulary roots.</p></div>
+    <div class="track-grid">
+      <div class="track"><div class="icon">✍️</div><h3 class="zh">写作与作家课程</h3><h3 class="en">Writing and Author Programmes</h3><p class="zh">从创意写作到学术写作，提升表达深度、结构和风格。</p><p class="en">From creative writing to academic writing, students develop depth, structure and style.</p></div>
+      <div class="track"><div class="icon">🎙️</div><h3 class="zh">新闻与表达课程</h3><h3 class="en">Journalism and Communication</h3><p class="zh">训练新闻阅读、采访表达、事实判断与批判性思维。</p><p class="en">Train news reading, interviews, fact checking and critical thinking.</p></div>
+      <div class="track"><div class="icon">🧩</div><h3 class="zh">逻辑思维课程</h3><h3 class="en">Logical Thinking Programmes</h3><p class="zh">通过谜题、图形规律和多步推理训练清晰思考。</p><p class="en">Use puzzles, patterns and multi-step reasoning to build clear thinking.</p></div>
+      <div class="track"><div class="icon">🏛️</div><h3 class="zh">古典语言与词源课程</h3><h3 class="en">Classics and Language</h3><p class="zh">通过拉丁语、希腊罗马神话和词源理解英语背后的文化结构。</p><p class="en">Understand English vocabulary and Western culture through Latin, roots and mythology.</p></div>
+    </div>
+  </section>
+
+  <main id="courses" class="section">
+    <div class="section-title"><div><h2 class="zh gold-text">9个暑期课程</h2><h2 class="en gold-text">9 Summer Programmes</h2></div><p class="zh">点击海报可放大查看。切换语言后，网页内容与海报语言会同步切换。</p><p class="en">Click each poster to preview it in full size. Page content and posters switch together when you change language.</p></div>
+    <div id="courseGrid" class="course-grid"></div>
+  </main>
+
+  <section id="timetable" class="section">
+    <div class="section-title"><div><h2 class="zh gold-text">课程时间表</h2><h2 class="en gold-text">Programme Timetable</h2></div><p class="zh">按日期区间和时间段快速查看暑期课程安排。</p><p class="en">Review programme options quickly by date range and time slot.</p></div>
+    <div class="timetable">
+      <div class="poster-card" onclick="openImageByLang('21.png','22.png')"><img class="lang-poster-zh" src="21.png" alt="中文课程时间表海报"><img class="lang-poster-en" src="22.png" alt="English Course Timetable Poster"><h3 class="zh">点击查看完整课程表海报</h3><h3 class="en">Click to view full timetable poster</h3></div>
+      <div class="week-grid">
+        <div class="week"><h3>July 6–10</h3><ul><li>Junior Journalist, 4:00–6:00 PM</li><li>Logical Thinking Level 1, 6:00–7:30 PM</li><li>Logical Thinking Level 2, 8:00–9:30 PM</li><li>Latin / Mythology, 4:00–6:00 PM</li></ul></div>
+        <div class="week"><h3>July 6–17</h3><ul><li>Writer’s Workshop, 4:00–6:00 PM</li><li>Master Writers, 7:00–9:00 PM</li></ul></div>
+        <div class="week"><h3>July 20–August 7</h3><ul><li>Young Author Programme, 4:00–6:00 PM</li><li>Young Writers Advanced Writing, 7:00–9:00 PM</li></ul></div>
+        <div class="week"><h3>August 3–14</h3><ul><li>Writer’s Workshop, 4:00–6:00 PM</li><li>Master Writers, 7:00–9:00 PM</li><li>Latin / Mythology, 4:00–6:00 PM or 7:00–9:00 PM</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="section-title"><div><h2 class="zh gold-text">为什么选择 ROGA</h2><h2 class="en gold-text">Why ROGA</h2></div></div>
+    <div class="why-grid">
+      <div class="why-card"><h3 class="zh">能力输出导向</h3><h3 class="en">Output-Based Learning</h3><p class="zh">ROGA 的暑期课程不仅关注知识输入，更重视学生的表达输出、思维训练和长期学术能力建设。课程通过小班教学、实时反馈、结构化练习和成果导向任务，帮助学生在暑假期间完成清晰可见的能力提升。</p><p class="en">ROGA summer programmes focus not only on knowledge acquisition, but also on student output, academic confidence and long-term skill development. Through small-group teaching, structured practice, personalised feedback and outcome-based learning, students are guided to make visible progress.</p></div>
+      <div class="why-card"><h3 class="zh">适合不同年级路径</h3><h3 class="en">Pathways for Different Grades</h3><p class="zh">从 Grade 3–6 的创意写作和新闻表达，到 Grade 7–9 及 9+ 的高级写作、学术写作与逻辑训练，学生可以根据年龄、基础与目标选择合适课程。</p><p class="en">From creative writing and journalism for Grades 3–6 to advanced writing, academic writing and logic for Grades 7–9 and 9+, students can choose a suitable pathway based on age, foundation and goals.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="contact-section">
+      <h2 class="zh gold-text">名额有限，欢迎咨询报名</h2><h2 class="en gold-text">Limited Slots, Enquire and Register Now</h2>
+      <p class="zh">家长可根据孩子年级、英文基础、写作目标与暑期安排，联系 ROGA 课程顾问进行课程规划。</p><p class="en">Parents may contact ROGA for programme planning based on the student’s grade, English foundation, writing goals and summer schedule.</p>
+      <div class="contact-line"><a href="mailto:info@roga-edu.com">Email: info@roga-edu.com</a><span>WhatsApp: +65 92252287</span></div>
+      <div class="qr-row">
+        <div class="qr-card"><div class="qr-placeholder"><img class="zh" src="anna1.png" data-base="anna1" alt="Anna老师中文咨询二维码" onerror="tryQrFallback(this)"><img class="en" src="anna2.png" data-base="anna2" alt="Anna Teacher Chinese Support QR Code" onerror="tryQrFallback(this)"></div><strong>Anna Teacher</strong><span class="zh">中文咨询</span><span class="en">Chinese Support</span></div>
+        <div class="qr-card"><div class="qr-placeholder"><img class="zh" src="grace1.png" data-base="grace1" alt="Grace老师英文咨询二维码" onerror="tryQrFallback(this)"><img class="en" src="grace2.png" data-base="grace2" alt="Grace Teacher English Support QR Code" onerror="tryQrFallback(this)"></div><strong>Grace Teacher</strong><span class="zh">英文咨询</span><span class="en">English Support</span></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer"><span class="zh">© 2026 ROGA Summer Academic Programmes. Writing, Logic, Classics and Communication.</span><span class="en">© 2026 ROGA Summer Academic Programmes. Writing, Logic, Classics and Communication.</span></footer>
+
+  <div id="posterModal" class="modal" onclick="closePoster(event)"><button class="modal-close" onclick="forceClosePoster()">×</button><img id="modalImage" src="" alt="Poster Preview"></div>
+
+  <script>
+    const courses = [
+      {id:'writer-workshop', zhPoster:'3.png', enPoster:'4.png', zhTitle:'专业导师写作工作坊', enTitle:'Writer’s Workshop: Professional Mentor Edition', zhSub:'深度阅读｜高级写作｜专业导师反馈', enSub:'Close Reading｜Advanced Writing｜Professional Mentor Feedback', zhGrades:'Grade 7–9 / Grade 9+', enGrades:'Grades 7 to 9 and Grades 9+', zhTime:'July 6–17 / July 20–31 / August 3–14，周一至周五 4:00–6:00 PM', enTime:'July 6–17 / July 20–31 / August 3–14, Monday to Friday, 4:00–6:00 PM', teacher:'Sophie / George / Rha', zhOut:'适合希望提升写作深度、自信与表达灵活度的学生。学生将在专业作者和写作导师指导下学习如何分析文本、发展观点，并做出更成熟的语言选择。', enOut:'For students who want to develop greater depth, confidence and versatility in writing. Guided by experienced authors and mentors, students learn how to analyse texts, develop ideas and make deliberate language choices.'},
+      {id:'young-author', zhPoster:'5.png', enPoster:'6.png', zhTitle:'小小作家计划', enTitle:'Young Author Programme', zhSub:'创意写作｜故事构思｜短篇小说出版机会', enSub:'Creative Writing｜Story Planning｜Short Novel Publishing Opportunity', zhGrades:'Grade 3–6', enGrades:'Grades 3 to 6', zhTime:'July 20–August 7，周一至周五 4:00–6:00 PM', enTime:'July 20–August 7, Monday to Friday, 4:00–6:00 PM', teacher:'Sophie / George / Rha', zhOut:'帮助热爱写作的低年级学生把想象力转化为清晰、有趣且结构完整的作品。三周课程中，学生有机会创作短篇小说并获得出版体验。', enOut:'This programme helps enthusiastic young writers turn imagination into clear, engaging and well-structured writing. Students have the opportunity to write a short novel and experience publication during the course.'},
+      {id:'master-writers', zhPoster:'7.png', enPoster:'8.png', zhTitle:'大师级学术写作课程', enTitle:'Master Writers’ Academic Writing Programme', zhSub:'文本分析｜证据写作｜成熟表达｜文学技巧', enSub:'Text Analysis｜Evidence-Based Writing｜Mature Expression｜Literary Techniques', zhGrades:'Grade 6–9 / Grade 9+', enGrades:'Grades 6 to 9 and Grades 9+', zhTime:'July 6–17 / July 20–31 / August 3–14，周一至周五 7:00–9:00 PM', enTime:'July 6–17 / July 20–31 / August 3–14, Monday to Friday, 7:00–9:00 PM', teacher:'Sophie / George / Rha', zhOut:'学生将学习优秀作者如何塑造人物、论证观点、描写场景和表达主题，并将这些方法应用到文学、学术和申请类写作中。', enOut:'Students examine techniques used by respected authors and apply them to literary, academic and application-based writing, strengthening interpretation, evidence use, precision and maturity.'},
+      {id:'advanced-writing', zhPoster:'9.png', enPoster:'10.png', zhTitle:'青少年进阶写作系列', enTitle:'Young Writers Series: Advanced Writing', zhSub:'高级写作｜深度修改｜创意与分析写作｜短篇小说出版机会', enSub:'Advanced Writing｜Deep Revision｜Creative and Analytical Writing｜Short Novel Publishing Opportunity', zhGrades:'Grade 7–9', enGrades:'Grades 7 to 9', zhTime:'July 20–August 7，周一至周五 7:00–9:00 PM', enTime:'July 20–August 7, Monday to Friday, 7:00–9:00 PM', teacher:'Sophie / George / Rha', zhOut:'适合已有较好基础、希望写出更成熟作品的学生。课程支持创意写作与分析写作，并提供短篇小说出版机会。', enOut:'For students with a strong foundation who are ready to produce more sophisticated work. The course supports creative and analytical writing and includes a short novel publishing opportunity.'},
+      {id:'junior-journalist', zhPoster:'11.png', enPoster:'12.png', zhTitle:'小小新闻记者入门课程', enTitle:'Junior Journalist Series', zhSub:'新闻阅读｜采访表达｜事实与观点｜批判性思维', enSub:'News Reading｜Interview Skills｜Fact and Opinion｜Critical Thinking', zhGrades:'Grade 3–5', enGrades:'Grades 3 to 5', zhTime:'July 6–10 / July 13–17 / July 20–24，4:00–6:00 PM；August 3–7 / August 10–14，7:00–9:00 PM', enTime:'July 6–10 / July 13–17 / July 20–24, 4:00–6:00 PM; August 3–7 / August 10–14, 7:00–9:00 PM', teacher:'Sophie / George / Rha', zhOut:'学生将接触新闻、报道与时事，学习如何理解事件、识别可靠信息、做简单研究，并清楚有趣地呈现事实。', enOut:'Students explore news, reporting and current affairs while learning to understand events, identify reliable information, conduct simple research and present facts clearly.'},
+      {id:'logic-l1', zhPoster:'13.png', enPoster:'14.png', zhTitle:'逻辑思维 Level 1', enTitle:'Logical Thinking Level 1', zhSub:'基础推理｜图形规律｜问题拆解｜清晰表达', enSub:'Foundational Reasoning｜Visual Patterns｜Problem Solving｜Clear Explanation', zhGrades:'适合初级逻辑训练学生', enGrades:'Foundational Logic Learners', zhTime:'July 6–10 / July 13–17 / July 20–24 / August 3–7 / August 10–14，周一至周五 6:00–7:30 PM', enTime:'July 6–10 / July 13–17 / July 20–24 / August 3–7 / August 10–14, Monday to Friday, 6:00–7:30 PM', teacher:'Jay', zhOut:'通过谜题、图形、规律、图表和适龄挑战，学生将学习清晰、有条理的推理方法，并学会解释自己的解题过程。', enOut:'Through puzzles, visual problems, patterns and age-appropriate challenges, students learn organised reasoning and how to explain their thinking clearly.'},
+      {id:'logic-l2', zhPoster:'15.png', enPoster:'16.png', zhTitle:'逻辑思维 Level 2', enTitle:'Logical Thinking Level 2', zhSub:'多步推理｜条件判断｜矛盾识别｜独立思考', enSub:'Multi-Step Reasoning｜Conditional Logic｜Contradiction Analysis｜Independent Thinking', zhGrades:'适合进阶逻辑训练学生', enGrades:'Advanced Logic Learners', zhTime:'July 6–10 / July 13–17 / July 20–24 / August 3–7 / August 10–14，周一至周五 8:00–9:30 PM', enTime:'July 6–10 / July 13–17 / July 20–24 / August 3–7 / August 10–14, Monday to Friday, 8:00–9:30 PM', teacher:'Jay', zhOut:'在 Level 1 基础上，课程引入更复杂的演绎、条件语句、逻辑关系和多信息综合判断，帮助学生提升独立思考能力。', enOut:'Building on Level 1, this programme introduces deduction, conditional statements, logical relationships and multi-step problem solving for stronger independent thinking.'},
+      {id:'latin', zhPoster:'17.png', enPoster:'18.png', zhTitle:'拉丁语入门课程', enTitle:'Introduction to Latin', zhSub:'拉丁词根｜英语词汇｜语法基础｜罗马文化', enSub:'Latin Roots｜English Vocabulary｜Grammar Foundations｜Roman Culture', zhGrades:'适合对语言和词源感兴趣的学生', enGrades:'For Students Interested in Language and Word Roots', zhTime:'July 6–10 / July 13–17 / July 20–24，4:00–6:00 PM；August 3–7 / August 10–14，4:00–6:00 PM or 7:00–9:00 PM', enTime:'July 6–10 / July 13–17 / July 20–24, 4:00–6:00 PM; August 3–7 / August 10–14, 4:00–6:00 PM or 7:00–9:00 PM', teacher:'Sophie', zhOut:'学生将建立拉丁语基础，理解拉丁词根如何影响科学、医学、法律、政府、逻辑等学科中的现代英语词汇。', enOut:'Students build a practical foundation in Latin and discover how Latin roots have shaped modern vocabulary across science, medicine, law, government and logic.'},
+      {id:'mythology', zhPoster:'19.png', enPoster:'20.png', zhTitle:'希腊罗马神话与英语词根', enTitle:'Greek and Roman Mythology Behind English Root Words', zhSub:'神话故事｜英语词根｜经典文学｜文化理解', enSub:'Mythology｜English Roots｜Classical Literature｜Cultural Understanding', zhGrades:'适合对神话、文学和词源感兴趣的学生', enGrades:'For Students Interested in Mythology, Literature and Word Roots', zhTime:'July 6–10 / July 13–17 / July 20–24，4:00–6:00 PM；August 3–7 / August 10–14，4:00–6:00 PM or 7:00–9:00 PM', teacher:'Sophie', enTime:'July 6–10 / July 13–17 / July 20–24, 4:00–6:00 PM; August 3–7 / August 10–14, 4:00–6:00 PM or 7:00–9:00 PM', zhOut:'课程结合古典神话与词汇学习，带领学生理解英语词根、习语、文学典故与西方文化想象。', enOut:'This course combines classical mythology with vocabulary development, helping students understand English roots, idioms, literary references and Western cultural ideas.'}
+    ];
+
+    function courseCard(c, i){
+      return `<article id="${c.id}" class="course-card reveal">
+        <div class="poster-wrap" onclick="openPoster(this)"><span class="poster-badge"><span class="zh">课程 ${i+1}</span><span class="en">Course ${i+1}</span></span><img class="lang-poster-zh" src="${c.zhPoster}" alt="${c.zhTitle} 中文海报"><img class="lang-poster-en" src="${c.enPoster}" alt="${c.enTitle} English Poster"></div>
+        <div class="card-content"><h3 class="zh gold-text">${c.zhTitle}</h3><h3 class="en gold-text">${c.enTitle}</h3><div class="subtitle zh">${c.zhSub}</div><div class="subtitle en">${c.enSub}</div>
+          <div class="info-list"><div class="info-item"><small class="zh">适合年级</small><small class="en">Suitable For</small><strong class="zh">${c.zhGrades}</strong><strong class="en">${c.enGrades}</strong></div><div class="info-item"><small class="zh">授课导师</small><small class="en">Instructor</small><strong>${c.teacher}</strong></div><div class="info-item" style="grid-column:1/-1"><small class="zh">课程时间</small><small class="en">Schedule</small><strong class="zh">${c.zhTime}</strong><strong class="en">${c.enTime}</strong></div></div>
+          <div class="copy-box"><h4 class="zh">课程收获</h4><h4 class="en">Key Outcomes</h4><p class="zh">${c.zhOut}</p><p class="en">${c.enOut}</p></div>
+          <div class="pill-row"><span class="pill zh">小班教学</span><span class="pill zh">结构化练习</span><span class="pill zh">个性化反馈</span><span class="pill zh">成果导向</span><span class="pill en">Small-Group Teaching</span><span class="pill en">Structured Practice</span><span class="pill en">Personalised Feedback</span><span class="pill en">Outcome-Based Learning</span></div>
+          <div class="buttons"><a href="#contact" class="btn btn-primary zh inline">咨询报名</a><a href="#contact" class="btn btn-primary en inline">Enquire Now</a></div>
+        </div></article>`;
+    }
+
+    document.getElementById('courseGrid').innerHTML = courses.map(courseCard).join('');
+
+    function tryQrFallback(img){
+      const base=img.dataset.base; const exts=['png','jpg','jpeg','webp'];
+      const current=Number(img.dataset.fallbackIndex||0); const next=current+1;
+      if(!base||next>=exts.length)return; img.dataset.fallbackIndex=String(next); img.src=`${base}.${exts[next]}`;
+    }
+    function setLang(lang){
+      document.body.classList.remove('lang-zh','lang-en'); document.body.classList.add(lang==='en'?'lang-en':'lang-zh');
+      document.getElementById('btnZh').classList.toggle('active',lang==='zh'); document.getElementById('btnEn').classList.toggle('active',lang==='en');
+      localStorage.setItem('roga_summer_lang',lang);
+    }
+    const savedLang=localStorage.getItem('roga_summer_lang'); setLang(savedLang==='en'?'en':'zh');
+
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show')}})},{threshold:.18});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    function openPoster(wrapper){const isEnglish=document.body.classList.contains('lang-en');const img=wrapper.querySelector(isEnglish?'.lang-poster-en':'.lang-poster-zh');openModal(img.src)}
+    function openImageByLang(zhSrc,enSrc){openModal(document.body.classList.contains('lang-en')?enSrc:zhSrc)}
+    function openModal(src){const modal=document.getElementById('posterModal');const modalImage=document.getElementById('modalImage');modalImage.src=src;modal.classList.add('open')}
+    function closePoster(event){if(event.target.id==='posterModal')forceClosePoster()}
+    function forceClosePoster(){document.getElementById('posterModal').classList.remove('open');document.getElementById('modalImage').src=''}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')forceClosePoster()});
+  </script>
+</body>
+</html>
