@@ -48,25 +48,94 @@
     .modal{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.84);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:22px}.modal.open{display:flex}.modal img{max-width:min(92vw,760px);max-height:88vh;border-radius:18px;border:1px solid rgba(255,211,106,.45);box-shadow:0 30px 100px rgba(0,0,0,.65)}.modal-close{position:fixed;right:24px;top:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,211,106,.4);background:rgba(255,255,255,.1);color:#fff;font-size:26px;cursor:pointer}
     @media(max-width:980px){.topbar-inner{flex-direction:column;align-items:flex-start}.nav-actions{width:100%;justify-content:space-between}.hero,.course-card,.timetable,.why-grid{grid-template-columns:1fr}.stat-grid,.track-grid{grid-template-columns:repeat(2,1fr)}.section-title{flex-direction:column;align-items:flex-start}.poster-gallery{grid-template-columns:1fr}}
     @media(max-width:620px){.brand-sub small{display:none}.brand-sub{padding-left:10px}.brand-fallback span{font-size:38px}.brand-fallback .o{width:34px;height:34px;border-width:7px}.stat-grid,.track-grid,.info-list{grid-template-columns:1fr}.course-card{padding:16px;border-radius:24px}.contact-section{padding:24px 16px}.hero{padding-top:44px}}
+    /* ===== 视图切换 / view switch ===== */
+    .view-switch{display:flex;padding:5px;border:1px solid rgba(255,211,106,.4);border-radius:999px;background:rgba(255,255,255,.07);gap:4px;flex-wrap:wrap}
+    .view-switch button{border:0;background:transparent;color:var(--muted);padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:900;font-size:13px;letter-spacing:.3px;transition:.25s;line-height:1.2;max-width:240px}
+    .view-switch button.active{color:#06142e;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 26px rgba(217,164,65,.32)}
+    #view-summer{display:none}
+    body.view-summer #view-ds{display:none}
+    body.view-summer #view-summer{display:block}
+    /* 报名按钮：跳转二维码的样式 */
+    .btn-scan{color:#06142e;background:linear-gradient(135deg,#9be7a0,#3fae5a);box-shadow:0 16px 38px rgba(63,174,90,.28)}
+    .btn-scan:hover{transform:translateY(-3px)}
+    .ds-register{margin-top:18px;border-radius:34px;padding:40px 32px;background:radial-gradient(circle at 12% 12%,rgba(63,174,90,.18),transparent 38%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid rgba(120,210,140,.35);text-align:center;box-shadow:var(--shadow)}
+    .ds-register h2{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;font-size:clamp(28px,4vw,46px);margin-bottom:10px}
+    .ds-register p{color:var(--muted);line-height:1.7;max-width:760px;margin:0 auto 26px}
+    .ds-qr-row{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+    .ds-qr-card{width:210px;padding:18px;border-radius:22px;background:rgba(5,18,43,.72);border:1px solid rgba(120,210,140,.4)}
+    .ds-qr-card .qr-placeholder{border-color:#3fae5a;box-shadow:inset 0 0 0 6px rgba(63,174,90,.1)}
+    .ds-qr-card strong{display:block;color:#bdf0c6;margin:4px 0}
+    .ds-qr-card span{color:var(--muted);font-size:13px;display:block}
+    .ds-hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .ds-hero-tags span{padding:9px 14px;border-radius:999px;background:rgba(63,174,90,.14);border:1px solid rgba(120,210,140,.4);color:#bdf0c6;font-weight:800;font-size:13px}
+    .lvl-badge{position:absolute;left:16px;top:16px;z-index:4;padding:8px 12px;border-radius:999px;background:rgba(63,174,90,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);color:#06210f;font-size:13px;font-weight:900}
+    /* 海报缺失时留空占位（不使用另一语言海报顶替） */
+    .poster-slot{position:relative;display:block}
+    .poster-slot img{display:block;width:100%}
+    .poster-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:440px;border-radius:20px;border:2px dashed rgba(255,211,106,.45);background:repeating-linear-gradient(45deg,rgba(255,255,255,.03),rgba(255,255,255,.03) 12px,rgba(255,255,255,.06) 12px,rgba(255,255,255,.06) 24px);color:var(--soft);font-weight:800;line-height:1.7;padding:24px;gap:6px}
+    .poster-empty b{color:var(--gold2);font-size:16px}
+    .poster-empty small{color:var(--soft);font-size:12px;font-weight:700;opacity:.85;word-break:break-all}
+    .poster-slot:not(.is-missing) .poster-empty{display:none}
+    .poster-slot.is-missing img{display:none}
+    .hero-poster .poster-empty{min-height:520px}
   </style>
 </head>
-<body class="lang-zh">
+<body class="lang-zh view-ds">
   <div class="orb a"></div><div class="orb b"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="ROGA">
         <img src="roga-logo.png" alt="ROGA Logo" onerror="this.style.display='none'">
         <div class="brand-fallback" aria-hidden="true"><span class="r">R</span><span class="o"></span><span class="g">G</span><span class="a">A</span></div>
-        <div class="brand-sub"><strong>SUMMER 2026</strong><small>Writing · Logic · Classics</small></div>
+        <div class="brand-sub"><strong>ROGA 2026</strong><small>Debate · Speech · Summer</small></div>
       </a>
       <nav class="nav-actions">
-        <a href="#courses" class="nav-link zh inline">课程列表</a><a href="#timetable" class="nav-link zh inline">课程时间表</a><a href="#contact" class="nav-link zh inline">报名咨询</a>
-        <a href="#courses" class="nav-link en inline">Courses</a><a href="#timetable" class="nav-link en inline">Timetable</a><a href="#contact" class="nav-link en inline">Contact</a>
+        <div class="view-switch">
+          <button id="vDs" class="active" onclick="setView('ds')"><span class="zh">辩论与演讲</span><span class="en">Debate &amp; Speech</span></button>
+          <button id="vSummer" onclick="setView('summer')"><span class="zh">暑期学术拓展课程</span><span class="en">Summer Academic Enrichment Programme</span></button>
+        </div>
         <div class="lang-switch"><button id="btnZh" class="active" onclick="setLang('zh')">中文</button><button id="btnEn" onclick="setLang('en')">EN</button></div>
       </nav>
     </div>
   </header>
 
+  <!-- ============ 主视图：辩论与演讲 ============ -->
+  <div id="view-ds">
+    <section id="ds-top" class="hero">
+      <div>
+        <div class="eyebrow zh">ROGA 辩论与演讲学院</div><div class="eyebrow en">ROGA Debate &amp; Speech Academy</div>
+        <h1><span class="zh">辩论 · 演讲<br><span class="gold-text">让孩子敢说、会说、说得有分量</span></span><span class="en">Debate &amp; Speech<br><span class="gold-text">Speak with Clarity, Courage and Impact</span></span></h1>
+        <p class="zh">ROGA 的核心课程聚焦辩论与公众演讲。我们带领孩子探讨真实世界议题，训练批判性思维、结构化论证与自信表达，让每一次开口都更有逻辑、更有力量。</p>
+        <p class="en">Debate and public speaking sit at the heart of ROGA. We guide students through real-world issues, building critical thinking, structured argumentation and confident delivery so every time they speak, they speak with logic and impact.</p>
+        <div class="buttons"><a href="#ds-courses" class="btn btn-primary zh inline">查看课程</a><a href="#ds-register" class="btn btn-scan zh inline">扫码报名</a><a href="#ds-courses" class="btn btn-primary en inline">View Courses</a><a href="#ds-register" class="btn btn-scan en inline">Scan to Register</a></div>
+        <div class="ds-hero-tags"><span class="zh">批判性思维</span><span class="zh">公众演讲</span><span class="zh">结构化论证</span><span class="zh">自信表达</span><span class="en">Critical Thinking</span><span class="en">Public Speaking</span><span class="en">Structured Argument</span><span class="en">Confident Delivery</span></div>
+      </div>
+      <div class="hero-poster" onclick="openPosterSlot(this)">
+        <div class="poster-slot lang-poster-zh"><img src="debate-foundations-zh.png" data-base="debate-foundations-zh" onerror="tryPosterExt(this)" alt="ROGA 辩论与演讲课程海报（中文版）"><div class="poster-empty"><b>中文海报待上传</b><small>debate-foundations-zh.png</small></div></div>
+        <div class="poster-slot lang-poster-en"><img src="debate-foundations-en.png" data-base="debate-foundations-en" onerror="tryPosterExt(this)" alt="ROGA Debate &amp; Speech Poster (EN)"><div class="poster-empty"><b>English poster coming</b><small>debate-foundations-en.png</small></div></div>
+      </div>
+    </section>
+
+    <main id="ds-courses" class="section">
+      <div class="section-title"><div><h2 class="zh gold-text">辩论与演讲课程</h2><h2 class="en gold-text">Debate &amp; Speech Programmes</h2></div><p class="zh">点击海报可放大查看。点击「我要报名」将跳转至页面底部二维码，扫码即可报名。</p><p class="en">Click a poster to enlarge. Tap “Register Now” to jump to the QR code at the bottom of the page and scan to sign up.</p></div>
+      <div id="courseGridDs" class="course-grid"></div>
+    </main>
+
+    <section id="ds-register" class="section">
+      <div class="ds-register">
+        <h2 class="zh gold-text">辩论与演讲 · 扫码报名</h2><h2 class="en gold-text">Debate &amp; Speech · Scan to Register</h2>
+        <p class="zh">辩论与演讲课程目前通过二维码报名。请家长使用微信或相机扫描下方二维码，分别联系中文或英文课程顾问完成报名与咨询。名额有限，建议尽早报名。</p>
+        <p class="en">Debate and speech programmes are currently registered via QR code. Please scan the codes below with WeChat or your camera to reach our Chinese or English programme advisors for registration and enquiries. Places are limited, so early sign-up is recommended.</p>
+        <div class="ds-qr-row">
+          <div class="ds-qr-card"><div class="qr-placeholder"><img class="zh" src="anna1.png" data-base="anna1" alt="Anna老师中文报名二维码" onerror="tryQrFallback(this)"><img class="en" src="anna2.png" data-base="anna2" alt="Anna Teacher Chinese Support QR Code" onerror="tryQrFallback(this)"></div><strong>Anna Teacher</strong><span class="zh">中文咨询报名</span><span class="en">Chinese Support</span></div>
+          <div class="ds-qr-card"><div class="qr-placeholder"><img class="zh" src="grace1.png" data-base="grace1" alt="Grace老师英文报名二维码" onerror="tryQrFallback(this)"><img class="en" src="grace2.png" data-base="grace2" alt="Grace Teacher English Support QR Code" onerror="tryQrFallback(this)"></div><strong>Grace Teacher</strong><span class="zh">英文咨询报名</span><span class="en">English Support</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ 第二视图：暑期课程 ============ -->
+  <div id="view-summer">
   <section id="top" class="hero">
     <div>
       <div class="eyebrow zh">ROGA 2026 暑期学术拓展课程</div><div class="eyebrow en">ROGA 2026 Summer Academic Programmes</div>
@@ -131,9 +200,10 @@
       </div>
     </div>
   </section>
+  </div><!-- /view-summer -->
   <footer class="footer"><span class="zh">© 2026 ROGA Summer Academic Programmes. Writing, Logic, Classics and Communication.</span><span class="en">© 2026 ROGA Summer Academic Programmes. Writing, Logic, Classics and Communication.</span></footer>
 
-  <div id="posterModal" class="modal" onclick="closePoster(event)"><button class="modal-close" onclick="forceClosePoster()">×</button><img id="modalImage" src="" alt="Poster Preview"></div>
+  <div id="posterModal" class="modal" onclick="closePoster(event)"><button class="modal-close" onclick="forceClosePoster()">×</button><img id="modalImage" src="" alt="Poster Preview" onerror="forceClosePoster()"></div>
 
   <script>
     const courses = [
@@ -155,16 +225,74 @@
           <div class="info-list"><div class="info-item"><small class="zh">适合年级</small><small class="en">Suitable For</small><strong class="zh">${c.zhGrades}</strong><strong class="en">${c.enGrades}</strong></div><div class="info-item"><small class="zh">授课导师</small><small class="en">Instructor</small><strong>${c.teacher}</strong></div><div class="info-item" style="grid-column:1/-1"><small class="zh">课程时间</small><small class="en">Schedule</small><strong class="zh">${c.zhTime}</strong><strong class="en">${c.enTime}</strong></div></div>
           <div class="copy-box"><h4 class="zh">课程收获</h4><h4 class="en">Key Outcomes</h4><p class="zh">${c.zhOut}</p><p class="en">${c.enOut}</p></div>
           <div class="pill-row"><span class="pill zh">小班教学</span><span class="pill zh">结构化练习</span><span class="pill zh">个性化反馈</span><span class="pill zh">成果导向</span><span class="pill en">Small-Group Teaching</span><span class="pill en">Structured Practice</span><span class="pill en">Personalised Feedback</span><span class="pill en">Outcome-Based Learning</span></div>
-          <div class="buttons"><a href="#contact" class="btn btn-primary zh inline">咨询报名</a><a href="#contact" class="btn btn-primary en inline">Enquire Now</a></div>
+          <div class="buttons"><a href="https://docs.google.com/forms/d/e/1FAIpQLSco-2f0VYXhKHqQpvXxz9hpYpYZAvtBYiv0szE1giK7k_en6Q/viewform" target="_blank" rel="noopener" class="btn btn-primary zh inline">我要报名</a><a href="#contact" class="btn btn-ghost zh inline">咨询报名</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSco-2f0VYXhKHqQpvXxz9hpYpYZAvtBYiv0szE1giK7k_en6Q/viewform" target="_blank" rel="noopener" class="btn btn-primary en inline">Register Now</a><a href="#contact" class="btn btn-ghost en inline">Enquire Now</a></div>
         </div></article>`;
     }
 
     document.getElementById('courseGrid').innerHTML = courses.map(courseCard).join('');
 
+    /* ====== 辩论与演讲课程 ====== */
+    const dsCourses = [
+      {id:'ds-foundations', zhPoster:'debate-foundations-zh', enPoster:'debate-foundations-en', posterFb:'debate-foundations-en', badgeZh:'初级 – 中级', badgeEn:'Beginner – Intermediate',
+        zhTitle:'全球议题与辩论入门', enTitle:'Foundations in Global Affairs & Debate',
+        zhSub:'时事议题｜公众表达｜批判性思维｜论点构建', enSub:'Current Affairs｜Public Speaking｜Critical Thinking｜Argument Building',
+        zhGrades:'初学者与早期中级学员', enGrades:'Beginners & Early-Intermediate Learners',
+        zhTime:'Batch 1：7月6–10日｜Batch 2：7月20–25日｜Batch 3：8月3–7日', enTime:'Batch 1: 6–10 July｜Batch 2: 20–25 July｜Batch 3: 3–7 August',
+        zhOut:'围绕“公平与金钱”“保护地球”“全球邻里”等真实议题，学生将通过互动练习建立自信、提升公众演讲能力，学会从正反两面思考并构建有力的论点。', enOut:'Exploring real issues such as Money and Fairness, Protecting Our Planet and Global Neighbors, students build confidence, improve public speaking, think about both sides of an issue and learn to construct strong arguments through interactive practice.'},
+      {id:'ds-intensive', zhPoster:'debate-intensive-zh', enPoster:'debate-intensive-en', posterFb:'debate-intensive-en', badgeZh:'中级 – 高级', badgeEn:'Intermediate – Advanced',
+        zhTitle:'时事与辩论强化训练营', enTitle:'Current Events & Debate Intensive',
+        zhSub:'经济发展｜环境伦理｜国际关系｜策略性论证', enSub:'Economics｜Environment & Ethics｜International Affairs｜Strategic Argument',
+        zhGrades:'热爱时事的进阶辩手与未来领袖', enGrades:'Aspiring Debaters & Future Changemakers',
+        zhTime:'Batch 1：上午9–11点｜Batch 2：下午1–3点｜Batch 3：晚上7–9点（7月6日–8月14日，周一至周五）', enTime:'Batch 1: 9–11 AM｜Batch 2: 1–3 PM｜Batch 3: 7–9 PM (Jul 6 – Aug 14, Mon–Fri)',
+        zhOut:'面向中高级辩手，通过聚焦案例分析与高影响力议题，掌握2020年代的关键全球变局。学生将在竞赛式练习与专业指导中强化策略思维与论证能力。', enOut:'For intermediate to advanced debaters, this intensive masters the key global shifts of the 2020s through focused case studies. Participants strengthen strategic thinking and argumentation through competitive practice and expert coaching.'},
+      {id:'ds-future-voices', zhPoster:'speech-future-voices-zh', enPoster:'speech-future-voices-en', posterFb:'speech-future-voices-zh', badgeZh:'演讲 · 领导力', badgeEn:'Speech · Leadership',
+        zhTitle:'未来之声：通过演讲培养领导力', enTitle:'Future Voices: Building Leadership Through Speech',
+        zhSub:'全球视野｜议题表达｜成熟风格｜跨文化沟通', enSub:'Global Perspective｜Issue-Based Speaking｜Mature Style｜Cross-Cultural Communication',
+        zhGrades:'希望自信参与全球对话的学生', enGrades:'Students Ready to Join Global Conversations',
+        zhTime:'第一阶段（线上）：6月29、30日，7月2、3日 下午2:00–5:00｜第二阶段（线上）：7月20–23日 下午1:00–4:00', enTime:'Phase 1 (online): 29, 30 Jun & 2, 3 Jul, 2:00–5:00 PM｜Phase 2 (online): 20–23 Jul, 1:00–4:00 PM',
+        zhOut:'课程帮助学生自信而清晰地参与全球对话，培养成熟、具国际视野的表达风格。从社会政治到经济趋势，学生将学习如何形成、打磨并有目的地表达自己的想法。', enOut:'This programme helps students engage in global dialogue with confidence and clarity, developing a mature, internationally minded speaking style. From social and political topics to economic trends, students learn to form, refine and deliver their ideas with purpose.'},
+      {id:'ds-speech-101', zhPoster:'speech-101-kids-zh', enPoster:'speech-101-kids-en', posterFb:'speech-101-kids-zh', badgeZh:'7 – 9 岁', badgeEn:'Ages 7 – 9',
+        zhTitle:'演讲101：儿童版', enTitle:'Speech 101: Kids Edition',
+        zhSub:'循序渐进｜清晰组织｜自信表达｜趣味实践', enSub:'Step-by-Step｜Clear Structure｜Confident Delivery｜Hands-On Fun',
+        zhGrades:'7 至 9 岁儿童', enGrades:'Children Ages 7 to 9',
+        zhTime:'第一阶段（线上）：6月29、30日，7月2、3日 上午9:00–12:00｜第二阶段（线上）：8月11日 下午2:00–5:00，8月12–14日 下午1:00–4:00', enTime:'Phase 1 (online): 29, 30 Jun & 2, 3 Jul, 9:00 AM–12:00 PM｜Phase 2 (online): 11 Aug 2:00–5:00 PM, 12–14 Aug 1:00–4:00 PM',
+        zhOut:'像烘焙甜点一样有趣！学生将一步一步从零构建自己的演讲，学会清晰地组织思路、自信地表达自己，并在合适的工具与练习中不断成长为出色的小演讲者。', enOut:'As fun as baking a favourite treat! Step by step, children build a speech from scratch, learn to organise their ideas clearly, express themselves with confidence and grow into capable young speakers.'},
+      {id:'ds-step-up', zhPoster:'speech-step-up-zh', enPoster:'speech-step-up-en', posterFb:'speech-step-up-zh', badgeZh:'10 – 12 岁', badgeEn:'Ages 10 – 12',
+        zhTitle:'迈出一步！掌控全球舞台', enTitle:'Step Up! Command the Global Stage',
+        zhSub:'议题探索｜逻辑表达｜掌控全场｜进阶提升', enSub:'Issue Exploration｜Logical Delivery｜Stage Presence｜Advanced Skills',
+        zhGrades:'10 至 12 岁学生', enGrades:'Students Ages 10 to 12',
+        zhTime:'第一阶段（线上）：7月20–23日 上午9:00–12:00｜第二阶段（线上）：7月27–30日 上午9:00–12:00', enTime:'Phase 1 (online): 20–23 Jul, 9:00 AM–12:00 PM｜Phase 2 (online): 27–30 Jul, 9:00 AM–12:00 PM',
+        zhOut:'从气候变化到影响社会的重要决策，学生将学习把想法转化为清晰、有条理且充满自信的演讲，培养组织思路、吸引听众并以掌控力进行表达的能力。', enOut:'From climate change to decisions that shape society, students learn to turn ideas into clear, well-organised and confident speeches, building the ability to structure thoughts, engage an audience and deliver with command.'}
+    ];
+
+    function dsCourseCard(c){
+      return `<article id="${c.id}" class="course-card reveal">
+        <div class="poster-wrap" onclick="openPosterSlot(this)"><span class="lvl-badge"><span class="zh">${c.badgeZh}</span><span class="en">${c.badgeEn}</span></span><div class="poster-slot lang-poster-zh"><img src="${c.zhPoster}.png" data-base="${c.zhPoster}" onerror="tryPosterExt(this)" alt="${c.zhTitle} 中文海报"><div class="poster-empty"><b>中文海报待上传</b><small>${c.zhPoster}.png</small></div></div><div class="poster-slot lang-poster-en"><img src="${c.enPoster}.png" data-base="${c.enPoster}" onerror="tryPosterExt(this)" alt="${c.enTitle} English Poster"><div class="poster-empty"><b>English poster coming</b><small>${c.enPoster}.png</small></div></div></div>
+        <div class="card-content"><h3 class="zh gold-text">${c.zhTitle}</h3><h3 class="en gold-text">${c.enTitle}</h3><div class="subtitle zh">${c.zhSub}</div><div class="subtitle en">${c.enSub}</div>
+          <div class="info-list"><div class="info-item"><small class="zh">适合对象</small><small class="en">Suitable For</small><strong class="zh">${c.zhGrades}</strong><strong class="en">${c.enGrades}</strong></div><div class="info-item" style="grid-column:1/-1"><small class="zh">课程时间</small><small class="en">Schedule</small><strong class="zh">${c.zhTime}</strong><strong class="en">${c.enTime}</strong></div></div>
+          <div class="copy-box"><h4 class="zh">课程收获</h4><h4 class="en">Key Outcomes</h4><p class="zh">${c.zhOut}</p><p class="en">${c.enOut}</p></div>
+          <div class="pill-row"><span class="pill zh">小班教学</span><span class="pill zh">互动练习</span><span class="pill zh">专业指导</span><span class="pill zh">成果导向</span><span class="pill en">Small-Group Teaching</span><span class="pill en">Interactive Practice</span><span class="pill en">Expert Coaching</span><span class="pill en">Outcome-Based</span></div>
+          <div class="buttons"><a href="#ds-register" class="btn btn-scan zh inline">我要报名（扫码）</a><a href="#ds-register" class="btn btn-scan en inline">Register Now (Scan)</a></div>
+        </div></article>`;
+    }
+    document.getElementById('courseGridDs').innerHTML = dsCourses.map(dsCourseCard).join('');
+
     function tryQrFallback(img){
       const base=img.dataset.base; const exts=['png','jpg','jpeg','webp'];
       const current=Number(img.dataset.fallbackIndex||0); const next=current+1;
       if(!base||next>=exts.length)return; img.dataset.fallbackIndex=String(next); img.src=`${base}.${exts[next]}`;
+    }
+    function tryPosterExt(img){
+      const base=img.dataset.base; const exts=['png','jpg','jpeg','webp'];
+      const next=Number(img.dataset.extIndex||0)+1;
+      if(!base||next>=exts.length){const slot=img.closest('.poster-slot'); if(slot)slot.classList.add('is-missing'); return;}
+      img.dataset.extIndex=String(next); img.src=`${base}.${exts[next]}`;
+    }
+    function openPosterSlot(wrap){
+      const en=document.body.classList.contains('lang-en');
+      const slot=wrap.querySelector(en?'.lang-poster-en':'.lang-poster-zh');
+      if(!slot||slot.classList.contains('is-missing'))return;
+      const img=slot.querySelector('img'); if(img&&img.getAttribute('src'))openModal(img.src);
     }
     function setLang(lang){
       document.body.classList.remove('lang-zh','lang-en'); document.body.classList.add(lang==='en'?'lang-en':'lang-zh');
@@ -172,6 +300,17 @@
       localStorage.setItem('roga_summer_lang',lang);
     }
     const savedLang=localStorage.getItem('roga_summer_lang'); setLang(savedLang==='en'?'en':'zh');
+
+    function setView(view){
+      const isSummer=view==='summer';
+      document.body.classList.toggle('view-summer',isSummer);
+      document.body.classList.toggle('view-ds',!isSummer);
+      document.getElementById('vDs').classList.toggle('active',!isSummer);
+      document.getElementById('vSummer').classList.toggle('active',isSummer);
+      localStorage.setItem('roga_view',view);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    const savedView=localStorage.getItem('roga_view'); setView(savedView==='summer'?'summer':'ds');
 
     const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show')}})},{threshold:.18});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
